@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and this project follows Semantic Versioning.
+
+## [0.0.1] - 2026-12-16
+
+### Added
+- Initial project setup.
+- Created the project folder structure.
+- Added README.md and project basic structure.
+- Added the AI4I 2020 CSV reader, SensorReading model, core Python summary metrics, and Day 02 text report.
+- Documented how to run the Day 02 summary.
+
+### Changed
+- Improved project configuration.
+
+### Fixed
+-
+
+---
+
+## Change Categories
+
+- **Added** – New features.
+- **Changed** – Changes to existing functionality.
+- **Deprecated** – Features that will be removed.
+- **Removed** – Removed features.
+- **Fixed** – Bug fixes.
+- **Security** – Security-related improvements.

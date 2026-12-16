@@ -1,0 +1,35 @@
+SensorSight - AI4I 2020 Day 02 Summary
+==========================================
+Total records: 10000
+Unique machines: 10000
+Failures: 348 (3.48%)
+
+Failure rate by product type:
+  M: 2.70%
+  L: 4.05%
+  H: 2.39%
+
+Failure label counts:
+  TWF: 46
+  HDF: 115
+  PWF: 95
+  OSF: 98
+  RNF: 19
+
+Sensor statistics (min-max; average):
+  Air temperature (K): 295.3-304.5; average 300.00
+  Process temperature (K): 305.7-313.8; average 310.01
+  Rotational speed (rpm): 1168-2886; average 1538.78
+  Torque (Nm): 3.8-76.6; average 39.99
+  Tool wear (min): 0-253; average 107.95
+
+Average process-air temperature difference (failed): 9.42 K
+Average process-air temperature difference (healthy): 10.02 K
+High-risk machines (tool wear > 200 min): 762
+
+Top 5 torque readings:
+  UDI 7764 / L54943 (L): 76.6 Nm
+  UDI 881 / M15740 (M): 76.2 Nm
+  UDI 9085 / L56264 (L): 75.4 Nm
+  UDI 1325 / M16184 (M): 74.5 Nm
+  UDI 6526 / L53705 (L): 73.6 Nm
