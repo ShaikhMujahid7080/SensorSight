@@ -64,9 +64,22 @@ after checks and each cleaning decision. Sensor boxplots are saved in
 `reports/figures/`; the worked notebook is
 `notebooks/Day05_data_cleaning.ipynb`.
 
+## Day 06: Exploratory data analysis
+
+Generate nine labeled EDA figures and a written interpretation with:
+
+```powershell
+.venv\Scripts\python.exe main_day06.py
+```
+
+The notebook is `notebooks/Day06_eda_visualization.ipynb`; charts are saved in
+`reports/figures/day06/` and findings are in `reports/day06_insights.md`. The
+plant and line fields are synthetic demonstration data, not operational facts.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
 - [x] Day 03: NumPy arrays, linear algebra, Euclidean distance, anomaly score
 - [x] Day 04: Pandas tables, validated merges, grouped summaries, pivot tables
 - [x] Day 05: Data cleaning, missing values, duplicates, type conversion, outlier review
+- [x] Day 06: EDA notebook, labeled charts, and written findings
