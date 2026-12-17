@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and 
 - Documented how to run the Day 02 summary.
 - Added Day 03 NumPy linear algebra and distance modules, a worked notebook, and sensor anomaly summary.
 - Added reproducible Day 04 readings, failures, synthetic equipment and maintenance tables, validated Pandas joins, grouped summaries, notebook, and report.
+- Added seeded messy AI4I data, cleaning decision log, missing-value and outlier handling, validation report, cleaned table, and sensor boxplots.
 
 ### Changed
 - Improved project configuration.

@@ -49,8 +49,24 @@ details are synthetic and reproducible with seed `202604`; the sensor data and
 failure labels come from AI4I. The notebook is
 `notebooks/Day04_pandas_manipulation.ipynb`.
 
+## Day 05: Data cleaning and preprocessing
+
+Run the reproducible corruption and cleaning workflow with:
+
+```powershell
+.venv\Scripts\python.exe main_day05.py
+```
+
+It creates `data/raw/ai4i2020_messy.csv` and its injection manifest, then saves
+the cleaned data to `data/processed/ai4i2020_clean.csv`. See
+`reports/day05_summary.txt` and `reports/day05_cleaning_log.md` for the before /
+after checks and each cleaning decision. Sensor boxplots are saved in
+`reports/figures/`; the worked notebook is
+`notebooks/Day05_data_cleaning.ipynb`.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
 - [x] Day 03: NumPy arrays, linear algebra, Euclidean distance, anomaly score
 - [x] Day 04: Pandas tables, validated merges, grouped summaries, pivot tables
+- [x] Day 05: Data cleaning, missing values, duplicates, type conversion, outlier review

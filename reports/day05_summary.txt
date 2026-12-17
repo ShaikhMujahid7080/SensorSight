@@ -1,0 +1,175 @@
+SensorSight - Day 05 Data Cleaning and Preprocessing
+======================================================
+
+Synthetic injection log (counts):
+{
+  "seed": 202605,
+  "source_rows": 10000,
+  "messy_rows": 10100,
+  "missing_values_injected_by_column": {
+    "Air temperature [K]": 300,
+    "Process temperature [K]": 300,
+    "Rotational speed [rpm]": 300,
+    "Torque [Nm]": 300,
+    "Tool wear [min]": 300,
+    "Type": 300
+  },
+  "additional_multi_gap_rows": 12,
+  "duplicated_rows_appended": 100,
+  "malformed_numeric_strings": {
+    "air_temperature_with_unit": 20,
+    "speed_with_comma": 20,
+    "torque_NA": 20
+  },
+  "inconsistent_type_values": {
+    "l": 20,
+    "leading_space_M": 20,
+    "high_alias_for_H": 20
+  },
+  "impossible_values": {
+    "negative_tool_wear": 5,
+    "torque_999": 5
+  },
+  "plausible_extreme_values_injected_by_sensor": {
+    "Air temperature [K]": 8,
+    "Process temperature [K]": 8,
+    "Rotational speed [rpm]": 8,
+    "Torque [Nm]": 8,
+    "Tool wear [min]": 8
+  }
+}
+Unrecoverable sensor cells are listed by UDI in data/raw/ai4i2020_messy_injection_log.json.
+
+Before-cleaning profile snapshot:
+Rows: 10100
+
+Columns: 14
+
+DataFrame.info():
+<class 'pandas.DataFrame'>
+RangeIndex: 10100 entries, 0 to 10099
+Data columns (total 14 columns):
+ #   Column                   Non-Null Count  Dtype  
+---  ------                   --------------  -----  
+ 0   UDI                      10100 non-null  int64  
+ 1   Product ID               10100 non-null  str    
+ 2   Type                     9793 non-null   str    
+ 3   Air temperature [K]      9793 non-null   str    
+ 4   Process temperature [K]  9789 non-null   float64
+ 5   Rotational speed [rpm]   9791 non-null   str    
+ 6   Torque [Nm]              9772 non-null   float64
+ 7   Tool wear [min]          9790 non-null   float64
+ 8   Machine failure          10100 non-null  int64  
+ 9   TWF                      10100 non-null  int64  
+ 10  HDF                      10100 non-null  int64  
+ 11  PWF                      10100 non-null  int64  
+ 12  OSF                      10100 non-null  int64  
+ 13  RNF                      10100 non-null  int64  
+dtypes: float64(3), int64(7), str(4)
+memory usage: 1.1 MB
+
+
+DataFrame.describe(include='all'):
+                 UDI Product ID  Type Air temperature [K]  Process temperature [K] Rotational speed [rpm]  Torque [Nm]  Tool wear [min]  Machine failure           TWF           HDF           PWF           OSF           RNF
+count   10100.000000      10100  9793                9793              9789.000000                   9791  9772.000000      9790.000000     10100.000000  10100.000000  10100.000000  10100.000000  10100.000000  10100.000000
+unique           NaN      10000     6                 116                      NaN                    964          NaN              NaN              NaN           NaN           NaN           NaN           NaN           NaN
+top              NaN     L47395     L               300.7                      NaN                   1452          NaN              NaN              NaN           NaN           NaN           NaN           NaN           NaN
+freq             NaN          2  5844                 273                      NaN                     46          NaN              NaN              NaN           NaN           NaN           NaN           NaN           NaN
+mean     5000.855149        NaN   NaN                 NaN               310.014151                    NaN    40.477438       107.912768         0.033960      0.004653      0.011584      0.009505      0.009703      0.001881
+std      2885.967050        NaN   NaN                 NaN                 1.508819                    NaN    23.885977        64.247669         0.181136      0.068061      0.107010      0.097034      0.098029      0.043334
+min         1.000000        NaN   NaN                 NaN               305.700000                    NaN     3.800000       -23.000000         0.000000      0.000000      0.000000      0.000000      0.000000      0.000000
+25%      2500.750000        NaN   NaN                 NaN               308.800000                    NaN    33.200000        53.000000         0.000000      0.000000      0.000000      0.000000      0.000000      0.000000
+50%      5004.500000        NaN   NaN                 NaN               310.100000                    NaN    40.100000       108.000000         0.000000      0.000000      0.000000      0.000000      0.000000      0.000000
+75%      7498.250000        NaN   NaN                 NaN               311.100000                    NaN    46.800000       162.000000         0.000000      0.000000      0.000000      0.000000      0.000000      0.000000
+max     10000.000000        NaN   NaN                 NaN               322.341270                    NaN   999.000000       473.000000         1.000000      1.000000      1.000000      1.000000      1.000000      1.000000
+
+Missing values by column:
+UDI                          0
+Product ID                   0
+Type                       307
+Air temperature [K]        307
+Process temperature [K]    311
+Rotational speed [rpm]     309
+Torque [Nm]                328
+Tool wear [min]            310
+Machine failure              0
+TWF                          0
+HDF                          0
+PWF                          0
+OSF                          0
+RNF                          0
+
+Duplicate UDI rows: 100
+
+Dtypes:
+UDI                          int64
+Product ID                     str
+Type                           str
+Air temperature [K]            str
+Process temperature [K]    float64
+Rotational speed [rpm]         str
+Torque [Nm]                float64
+Tool wear [min]            float64
+Machine failure              int64
+TWF                          int64
+HDF                          int64
+PWF                          int64
+OSF                          int64
+RNF                          int64
+
+Type value counts (including missing):
+Type
+L       5844
+M       2914
+H        975
+NaN      307
+high      20
+ M        20
+l         20
+
+Before / after checks:
+Rows: 10100 -> 9981 (duplicates removed: 100; too-incomplete rows dropped: 19)
+Missing cells: 1872 -> 0
+Duplicate UDI rows after cleaning: 0
+Exact restored sensor cells among values not intentionally destroyed by injection: 48356/48356 (100.00%)
+Any-failure-flag rate: 3.49% (Day 02/04: 3.48%)
+AI4I Machine failure column rate: 3.40% (raw label retained)
+
+Outlier comparison against source Machine failure label:
+  Air temperature [K] | IQR (1.5 x IQR): 8 outliers; 0 failures (0.00%); IQR bounds [293.75, 306.15]
+  Air temperature [K] | Z-score (|z| > 3): 8 outliers; 0 failures (0.00%); IQR bounds [293.75, 306.15]
+  Process temperature [K] | IQR (1.5 x IQR): 10 outliers; 0 failures (0.00%); IQR bounds [305.75, 314.15]
+  Process temperature [K] | Z-score (|z| > 3): 8 outliers; 0 failures (0.00%); IQR bounds [305.75, 314.15]
+  Rotational speed [rpm] | IQR (1.5 x IQR): 457 outliers; 35 failures (7.66%); IQR bounds [1151.5, 1883.5]
+  Rotational speed [rpm] | Z-score (|z| > 3): 166 outliers; 33 failures (19.88%); IQR bounds [1151.5, 1883.5]
+  Torque [Nm] | IQR (1.5 x IQR): 99 outliers; 70 failures (70.71%); IQR bounds [14.0, 66.0]
+  Torque [Nm] | Z-score (|z| > 3): 33 outliers; 26 failures (78.79%); IQR bounds [14.0, 66.0]
+  Tool wear [min] | IQR (1.5 x IQR): 8 outliers; 1 failures (12.50%); IQR bounds [-106.5, 321.5]
+  Tool wear [min] | Z-score (|z| > 3): 8 outliers; 1 failures (12.50%); IQR bounds [-106.5, 321.5]
+
+Cleaning decisions (full log also saved as reports/day05_cleaning_log.md):
+| Column | Problem found | Count | Decision | Why |
+| --- | --- | --- | --- | --- |
+| UDI / all columns | Duplicate records | 100 | Drop duplicate UDI rows (keep first) | UDI is the unique source-record key; copied rows add no new machine reading. |
+| Type | Inconsistent categories | 60 | Strip whitespace, uppercase, map HIGH to H; unknowns become missing | The dataset defines only L, M, and H; aliases and case variants map to those labels. |
+| Torque [Nm] | Physically impossible values | 5 | Set values outside [0, 200] to missing | Values beyond broad physical operating limits are data errors, not credible failure signals. |
+| Tool wear [min] | Physically impossible values | 5 | Set values outside [0, 500] to missing | Values beyond broad physical operating limits are data errors, not credible failure signals. |
+| Rows with >=3 gaps | Too many missing fields | 19 | Drop rows before imputation | Three or more missing sensor/category fields leave too little information for a reliable record. |
+| Air temperature [K] | Missing values | 295 | Median imputation (300.1) | Sensor distributions can be skewed; the median is robust to extreme readings. |
+| Process temperature [K] | Missing values | 295 | Median imputation (310.1) | Sensor distributions can be skewed; the median is robust to extreme readings. |
+| Rotational speed [rpm] | Missing values | 296 | Median imputation (1503) | Sensor distributions can be skewed; the median is robust to extreme readings. |
+| Torque [Nm] | Missing values | 319 | Median imputation (40.1) | Sensor distributions can be skewed; the median is robust to extreme readings. |
+| Tool wear [min] | Missing values | 302 | Median imputation (108) | Sensor distributions can be skewed; the median is robust to extreme readings. |
+| Type | Missing values | 299 | Mode imputation (L) | Product types are categorical; the mode preserves a valid category without inventing a new type. |
+| Air temperature [K] | IQR (1.5 x IQR) | 8 | Cap at IQR bounds | Only 0/8 IQR outliers are source-labeled failures (0.00%, below the dataset baseline 3.40%); cap this low-association group, which includes the deliberately injected extremes. |
+| Air temperature [K] | Z-score (\|z\| > 3) | 8 | Cap at IQR bounds | Only 0/8 IQR outliers are source-labeled failures (0.00%, below the dataset baseline 3.40%); cap this low-association group, which includes the deliberately injected extremes. |
+| Process temperature [K] | IQR (1.5 x IQR) | 10 | Cap at IQR bounds | Only 0/10 IQR outliers are source-labeled failures (0.00%, below the dataset baseline 3.40%); cap this low-association group, which includes the deliberately injected extremes. |
+| Process temperature [K] | Z-score (\|z\| > 3) | 8 | Cap at IQR bounds | Only 0/10 IQR outliers are source-labeled failures (0.00%, below the dataset baseline 3.40%); cap this low-association group, which includes the deliberately injected extremes. |
+| Rotational speed [rpm] | IQR (1.5 x IQR) | 457 | Keep plausible statistical outliers; do not cap or remove | 35/457 flagged records are source-labeled failures (7.66%); this is at/above the 3.40% dataset baseline, so preserve potentially useful failure signals. |
+| Rotational speed [rpm] | Z-score (\|z\| > 3) | 166 | Keep plausible statistical outliers; do not cap or remove | 33/166 flagged records are source-labeled failures (19.88%); this is at/above the 3.40% dataset baseline, so preserve potentially useful failure signals. |
+| Torque [Nm] | IQR (1.5 x IQR) | 99 | Keep plausible statistical outliers; do not cap or remove | 70/99 flagged records are source-labeled failures (70.71%); this is at/above the 3.40% dataset baseline, so preserve potentially useful failure signals. |
+| Torque [Nm] | Z-score (\|z\| > 3) | 33 | Keep plausible statistical outliers; do not cap or remove | 26/33 flagged records are source-labeled failures (78.79%); this is at/above the 3.40% dataset baseline, so preserve potentially useful failure signals. |
+| Tool wear [min] | IQR (1.5 x IQR) | 8 | Keep plausible statistical outliers; do not cap or remove | 1/8 flagged records are source-labeled failures (12.50%); this is at/above the 3.40% dataset baseline, so preserve potentially useful failure signals. |
+| Tool wear [min] | Z-score (\|z\| > 3) | 8 | Keep plausible statistical outliers; do not cap or remove | 1/8 flagged records are source-labeled failures (12.50%); this is at/above the 3.40% dataset baseline, so preserve potentially useful failure signals. |
+
+Boxplots: D:\Projects\SensorSight\reports\figures\day05_sensor_boxplots.png
