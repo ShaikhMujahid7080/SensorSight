@@ -33,7 +33,24 @@ covariance calculation, and healthy-centroid anomaly analysis with:
 This writes `reports/day03_summary.txt`. The worked explanations and smaller
 demos are in `notebooks/Day03_numpy_linear_algebra.ipynb`.
 
+## Day 04: Pandas data manipulation
+
+Run the multi-table Pandas workflow with:
+
+```powershell
+.venv\Scripts\python.exe main_day04.py
+```
+
+It creates `readings.csv`, `failures.csv`, `equipment.csv`, and
+`maintenance.csv` under `data/processed/`, then writes the joined dataset to
+`data/processed/merged_equipment_data.csv` and the analysis to
+`reports/day04_summary.txt`. Plant, line, installation date, and maintenance
+details are synthetic and reproducible with seed `202604`; the sensor data and
+failure labels come from AI4I. The notebook is
+`notebooks/Day04_pandas_manipulation.ipynb`.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
 - [x] Day 03: NumPy arrays, linear algebra, Euclidean distance, anomaly score
+- [x] Day 04: Pandas tables, validated merges, grouped summaries, pivot tables

@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and 
 - Added the AI4I 2020 CSV reader, SensorReading model, core Python summary metrics, and Day 02 text report.
 - Documented how to run the Day 02 summary.
 - Added Day 03 NumPy linear algebra and distance modules, a worked notebook, and sensor anomaly summary.
+- Added reproducible Day 04 readings, failures, synthetic equipment and maintenance tables, validated Pandas joins, grouped summaries, notebook, and report.
 
 ### Changed
 - Improved project configuration.

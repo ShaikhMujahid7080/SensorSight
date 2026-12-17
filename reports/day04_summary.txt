@@ -1,0 +1,116 @@
+SensorSight - AI4I 2020 Day 04 Pandas Summary
+==================================================
+Synthetic data note: Plant, Line, Install date, and maintenance records are generated; seed=202604.
+
+Merge row counts:
+  readings + failures (inner on UDI): 10000 -> 10000 rows; indicator both=10000; rows lost=0
+  + equipment (left on Product ID): 10000 -> 10000 rows; indicator both=10000; unmatched=0
+  + maintenance (left on Product ID): 10000 -> 10000 rows; indicator both=500; no maintenance record=9500
+
+Day 02-compatible failure rate (any failure flag): 3.48% (Day 02 reference: 3.48%)
+Source Machine failure label rate: 3.39% (AI4I column)
+
+Failure rate by product type, plant, and line:
+Type   Plant    Line  machines  failures  failure_rate_percent
+   L Plant-A Line-06       398        24              6.030151
+   H Plant-A Line-04        69         4              5.797101
+   L Plant-B Line-01       383        22              5.744125
+   M Plant-C Line-06       115         6              5.217391
+   L Plant-C Line-03       256        13              5.078125
+   L Plant-C Line-05       261        13              4.980843
+   H Plant-A Line-02        81         4              4.938272
+   L Plant-A Line-05       410        20              4.878049
+   M Plant-C Line-01       126         6              4.761905
+   L Plant-B Line-06       316        15              4.746835
+   H Plant-B Line-06        65         3              4.615385
+   M Plant-B Line-02       176         8              4.545455
+   M Plant-B Line-01       180         8              4.444444
+   L Plant-A Line-01       389        17              4.370180
+   L Plant-B Line-03       369        15              4.065041
+   L Plant-C Line-01       224         9              4.017857
+   H Plant-B Line-03        76         3              3.947368
+   L Plant-C Line-02       255        10              3.921569
+   L Plant-C Line-06       259        10              3.861004
+   L Plant-C Line-04       278        10              3.597122
+   M Plant-B Line-03       173         6              3.468208
+   L Plant-A Line-02       375        13              3.466667
+   L Plant-A Line-04       379        13              3.430079
+   M Plant-B Line-05       177         6              3.389831
+   L Plant-B Line-05       338        11              3.254438
+   M Plant-C Line-04       131         4              3.053435
+   M Plant-C Line-05       133         4              3.007519
+   M Plant-A Line-02       200         6              3.000000
+   L Plant-B Line-04       365        10              2.739726
+   L Plant-A Line-03       389        10              2.570694
+   H Plant-C Line-05        40         1              2.500000
+   H Plant-B Line-04        40         1              2.500000
+   M Plant-A Line-04       166         4              2.409639
+   H Plant-C Line-02        42         1              2.380952
+   M Plant-C Line-02       133         3              2.255639
+   L Plant-B Line-02       356         8              2.247191
+   M Plant-A Line-06       228         5              2.192982
+   H Plant-C Line-04        46         1              2.173913
+   M Plant-A Line-01       189         4              2.116402
+   H Plant-C Line-06        48         1              2.083333
+   H Plant-A Line-03        51         1              1.960784
+   H Plant-B Line-02        56         1              1.785714
+   M Plant-C Line-03       117         2              1.709402
+   M Plant-B Line-06       182         3              1.648352
+   H Plant-B Line-01        63         1              1.587302
+   H Plant-A Line-05        65         1              1.538462
+   H Plant-A Line-06        69         1              1.449275
+   M Plant-B Line-04       176         2              1.136364
+   M Plant-A Line-03       185         2              1.081081
+   M Plant-A Line-05       210         2              0.952381
+   H Plant-C Line-03        38         0              0.000000
+   H Plant-C Line-01        43         0              0.000000
+   H Plant-B Line-05        60         0              0.000000
+   H Plant-A Line-01        51         0              0.000000
+
+Average sensor values by status (0=healthy, 1=failed):
+                 Air temperature [K]        Process temperature [K]        Rotational speed [rpm]          Torque [Nm]         Tool wear [min]        
+                                mean    std                    mean    std                   mean      std        mean     std            mean     std
+Any failure flag                                                                                                                                      
+0                            299.973  1.991                 309.994  1.486               1540.324  167.443      39.624   9.469         106.679  62.934
+1                            300.895  2.055                 310.317  1.378               1495.833  380.147      50.044  16.276         143.233  72.830
+
+Failure flag counts per plant:
+         HDF  OSF  PWF  RNF  TWF
+Plant                           
+Plant-A   38   39   34    8   22
+Plant-B   47   37   27    4   15
+Plant-C   30   22   34    7    9
+
+Failure rate by plant and product type (%):
+Type        H     L     M
+Plant                    
+Plant-A  2.85  4.15  1.95
+Plant-B  2.50  3.81  3.10
+Plant-C  1.56  4.24  3.31
+
+AI4I Machine failure rate by plant and product type (%):
+Type        H     L     M
+Plant                    
+Plant-A  2.33  4.02  1.87
+Plant-B  2.50  3.67  3.48
+Plant-C  1.17  4.11  3.18
+
+Top 10 machines by tool wear:
+ UDI Product ID Type   Plant    Line  Tool wear [min]  Machine failure  Any failure flag
+5402     M20261    M Plant-B Line-04              253                1                 1
+5401     L52580    L Plant-A Line-02              251                1                 1
+2865     H32278    H Plant-C Line-04              246                1                 1
+5400     H34813    H Plant-B Line-03              246                1                 1
+9672     L56851    L Plant-C Line-05              246                0                 0
+2864     L50043    L Plant-C Line-06              244                0                 0
+5399     L52578    L Plant-C Line-03              244                0                 0
+9671     L56850    L Plant-C Line-02              244                0                 0
+2863     L50042    L Plant-B Line-02              242                0                 0
+9670     L56849    L Plant-A Line-04              242                0                 0
+
+Maintenance cost by plant (synthetic records):
+         records  total_cost  average_cost
+Plant                                     
+Plant-A      202    255868.0       1266.67
+Plant-B      167    220267.0       1318.96
+Plant-C      131    174646.0       1333.18
