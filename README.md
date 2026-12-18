@@ -76,6 +76,21 @@ The notebook is `notebooks/Day06_eda_visualization.ipynb`; charts are saved in
 `reports/figures/day06/` and findings are in `reports/day06_insights.md`. The
 plant and line fields are synthetic demonstration data, not operational facts.
 
+## Day 07: Statistics and probability
+
+Run the sensor profiles, correlation heatmap, fitted-normal plot, Bayes examples,
+and Phase 1 report with:
+
+```powershell
+.venv\Scripts\python.exe main_day07.py
+```
+
+The Day 07 notebook is `notebooks/Day07_statistics_probability.ipynb`; the
+summary is `reports/day07_summary.txt`, and the Phase 1 Days 01-07 submission is
+`reports/phase1_report.md`. The statistical profile uses the original
+`Machine failure` column; Bayes examples use any positive failure-mode flag to
+match the Day 02 failure-rate definition.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
@@ -83,3 +98,4 @@ plant and line fields are synthetic demonstration data, not operational facts.
 - [x] Day 04: Pandas tables, validated merges, grouped summaries, pivot tables
 - [x] Day 05: Data cleaning, missing values, duplicates, type conversion, outlier review
 - [x] Day 06: EDA notebook, labeled charts, and written findings
+- [x] Day 07: Statistical profiles, correlation analysis, Bayes examples, Phase 1 report

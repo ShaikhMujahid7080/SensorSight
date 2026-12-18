@@ -1,0 +1,63 @@
+SensorSight - Day 07 Statistics and Probability
+===================================================
+Cleaned records: 9,981
+Sensor profiles are split by the source Machine failure column (0=healthy, 1=failed).
+Source Machine failure rate after Day 05 row filtering: 3.40%.
+Day 02-compatible any-failure-flag rate: 3.49%; full source reference: 3.48%.
+The cleaned set omits 19 highly incomplete rows, so its any-flag rate rounds to 3.49% rather than the full-source 3.48%.
+
+Overall sensor profile (mean / median / sample variance / sample SD / min / max / skewness):
+                             mean    median   variance  standard_deviation       min       max  skewness
+Air temperature [K]      300.0144  300.1000     3.9144              1.9785  295.3000  306.1500    0.1245
+Process temperature [K]  310.0118  310.1000     2.1452              1.4646  305.7500  314.1500    0.0232
+Rotational speed [rpm]  1538.8886 1503.0000 32747.8116            180.9636 1168.0000 2886.0000    2.1788
+Torque [Nm]               39.9910   40.1000    96.9313              9.8454    3.8000   76.6000    0.0125
+Tool wear [min]          108.0280  108.0000  3998.9989             63.2376    0.0000  473.0000    0.1118
+
+Sensor profile by source Machine failure label:
+Machine failure = 0:
+                             mean    median   variance  standard_deviation       min       max  skewness
+Air temperature [K]      299.9848  300.1000     3.8776              1.9692  295.3000  306.1500    0.1442
+Process temperature [K]  310.0021  310.1000     2.1545              1.4678  305.7500  314.1500    0.0385
+Rotational speed [rpm]  1540.3046 1503.0000 28654.5944            169.2767 1168.0000 2862.0000    1.8282
+Torque [Nm]               39.6483   40.1000    87.5727              9.3580   12.6000   76.3336   -0.0382
+Tool wear [min]          106.7803  108.0000  3902.5421             62.4703    0.0000  466.0000    0.1014
+
+Machine failure = 1:
+                             mean    median    variance  standard_deviation       min       max  skewness
+Air temperature [K]      300.8569  301.5000      4.2373              2.0585  295.6000  304.4000   -0.5091
+Process temperature [K]  310.2888  310.4000      1.8070              1.3442  306.1000  313.7000   -0.4311
+Rotational speed [rpm]  1498.6136 1365.0000 147914.1964            384.5961 1181.0000 2886.0000    2.5243
+Torque [Nm]               49.7395   52.9000    265.4961             16.2941    3.8000   76.6000   -1.1347
+Tool wear [min]          143.5133  161.0000   5454.7949             73.8566    0.0000  473.0000   -0.1973
+
+Sensor Pearson correlation matrix:
+                         Air temperature [K]  Process temperature [K]  Rotational speed [rpm]  Torque [Nm]  Tool wear [min]
+Air temperature [K]                  +1.0000                  +0.8407                 +0.0191      -0.0139          +0.0087
+Process temperature [K]              +0.8407                  +1.0000                 +0.0166      -0.0117          +0.0155
+Rotational speed [rpm]               +0.0191                  +0.0166                 +1.0000      -0.8295          +0.0020
+Torque [Nm]                          -0.0139                  -0.0117                 -0.8295      +1.0000          -0.0079
+Tool wear [min]                      +0.0087                  +0.0155                 +0.0020      -0.0079          +1.0000
+
+Correlation interpretation:
+  Air and process temperature move together strongly in the cleaned data (r=+0.84); Day 06's uncleaned merged data showed about +0.88.
+  Rotational speed and torque move in opposite directions strongly (cleaned r=-0.83; Day 06 raw/merged r=-0.875). Day 03's raw covariance was -1,563.911; covariance magnitude depends on sensor units, while correlation is standardized.
+  Day 07 uses Day 05's median imputations, row drops, and low-failure IQR caps, so its correlations need not exactly equal Days 03/06. Other sensor pairs are weak; correlation is not causation.
+
+Air-temperature normal reference:
+  Fitted normal mean=300.0144 K, sample SD=1.9785 K, skewness=+0.1245.
+  Day 06's histogram shows several local peaks, so this fitted normal is a reference curve rather than a good full-distribution model.
+
+Bayes' theorem:
+  P(Failure | Condition) = P(Condition | Failure) * P(Failure) / P(Condition)
+  Failure here means at least one positive TWF/HDF/PWF/OSF/RNF flag (same definition as Day 02).
+Condition | n(condition) | P(condition | failure) | P(failure) | P(condition) | P(failure | condition)
+--------- | ------------ | --------------------- | ----------- | ------------ | ---------------------
+Tool wear > 200 min | 747 | 0.3276 (32.76%) | 0.0349 (3.49%) | 0.0748 (7.48%) | 0.1526 (15.26%)
+Torque > 60 Nm | 236 | 0.2816 (28.16%) | 0.0349 (3.49%) | 0.0236 (2.36%) | 0.4153 (41.53%)
+Product type L | 6,092 | 0.6983 (69.83%) | 0.0349 (3.49%) | 0.6104 (61.04%) | 0.0399 (3.99%)
+
+Interpretation: tool wear >200 min and torque >60 Nm have posterior failure probabilities above the roughly 3.48% source baseline. Product type L has a smaller elevation. These are conditional associations, not guarantees or causal effects.
+
+Normal-distribution figure: reports/figures/day07/air_temperature_normal_fit.png
+Reused Day 06 correlation heatmap: reports/figures/day07/sensor_correlation_heatmap.png
