@@ -1,0 +1,21 @@
+SensorSight Day 09 regression
+Training rows: 6987; validation rows: 1497
+Test split held out. Numeric preprocessing fitted on training rows only.
+Speed is standardized for gradient descent and sklearn models.
+Training cost: 843.2463 -> 15.2420
+Maximum validation difference, GD vs linear: 0.000000 Nm
+
+                           Model          Target     MAE       MSE    RMSE     R2
+Simple linear (gradient descent)     Torque [Nm]  4.0621   30.9105  5.5597 0.6876
+         Simple linear (sklearn)     Torque [Nm]  4.0621   30.9105  5.5597 0.6876
+             Polynomial degree 2     Torque [Nm]  3.3603   23.5903  4.8570 0.7616
+                 Multiple linear Tool wear [min] 53.2594 4033.7332 63.5117 0.0017
+
+Best torque model by validation R2: Polynomial degree 2 (0.7616).
+Quadratic vs linear torque RMSE: 4.8570 vs 5.5597 Nm.
+The quadratic term can capture curvature in the speed-torque relationship.
+Mean validation residuals: linear=0.0978 Nm, quadratic=0.1864 Nm, tool wear=-0.2472 min.
+Multiple-model tool-wear R2 is 0.0017; the sensors provide little linear predictive signal for wear on this split.
+Tool-wear R2 describes a different target and is not a direct model ranking.
+Residuals are actual minus predicted. Inspect residual plots for structure.
+Validation results guide model selection; reserve the test set for final evaluation.
