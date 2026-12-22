@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and 
 - Added seeded messy AI4I data, cleaning decision log, missing-value and outlier handling, validation report, cleaned table, and sensor boxplots.
 - Added Day 06 Seaborn EDA charts, notebook with numeric interpretations, and modelling findings.
 - Added Day 07 NumPy-backed sensor profiles, correlation and normal-reference figures, Bayes examples, notebook, summary, and Phase 1 report.
+- Added Day 08 preprocessing pipeline code, saved stratified split IDs, notebook, and scaling reference summary.
 
 ### Changed
 - Improved project configuration.

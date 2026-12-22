@@ -1,0 +1,12 @@
+SensorSight Day 08 preprocessing
+Target: any positive failure-mode flag
+Split seed: 808; two-stage seeded per-class sampling (approximately 70/15/15).
+train: 6987 rows, 244 failures (3.49%)
+validation: 1497 rows, 52 failures (3.47%)
+test: 1497 rows, 52 failures (3.47%)
+Training numeric means after standardization (NumPy reference): [-3.7932e-15  1.4175e-14  1.4237e-17 -2.3085e-16  1.7288e-17]
+Training numeric SDs after standardization (NumPy reference): [1. 1. 1. 1. 1.]
+Torque before: mean=39.8774, SD=9.8125
+Standardized torque: mean=-0.0000, SD=1.0000, range=[-3.6767, 3.7424]
+Min-max torque: mean=0.4956, SD=0.1348, range=[0.0000, 1.0000]
+Reference calculations use training rows only. Scikit-learn pipeline fitting and joblib export are pending installation. Run main_day08.py to replace this report with the fitted pipeline results.
