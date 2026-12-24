@@ -1,0 +1,301 @@
+scenario,model,alpha,feature,coefficient
+torque_degree8,Linear,0.0,speed^1,-11.227786139948876
+torque_degree8,Linear,0.0,speed^2,5.684075430599691
+torque_degree8,Linear,0.0,speed^3,-2.896875062079505
+torque_degree8,Linear,0.0,speed^4,9.482358382375386
+torque_degree8,Linear,0.0,speed^5,58.62314243754668
+torque_degree8,Linear,0.0,speed^6,-275.45766803158375
+torque_degree8,Linear,0.0,speed^7,350.46695958843696
+torque_degree8,Linear,0.0,speed^8,-141.5685218064936
+torque_degree8,Ridge,0.0,speed^1,-11.227786139948876
+torque_degree8,Ridge,0.0,speed^2,5.684075430599691
+torque_degree8,Ridge,0.0,speed^3,-2.896875062079505
+torque_degree8,Ridge,0.0,speed^4,9.482358382375386
+torque_degree8,Ridge,0.0,speed^5,58.62314243754668
+torque_degree8,Ridge,0.0,speed^6,-275.45766803158375
+torque_degree8,Ridge,0.0,speed^7,350.46695958843696
+torque_degree8,Ridge,0.0,speed^8,-141.5685218064936
+torque_degree8,Lasso,0.0,speed^1,-11.227786139948876
+torque_degree8,Lasso,0.0,speed^2,5.684075430599691
+torque_degree8,Lasso,0.0,speed^3,-2.896875062079505
+torque_degree8,Lasso,0.0,speed^4,9.482358382375386
+torque_degree8,Lasso,0.0,speed^5,58.62314243754668
+torque_degree8,Lasso,0.0,speed^6,-275.45766803158375
+torque_degree8,Lasso,0.0,speed^7,350.46695958843696
+torque_degree8,Lasso,0.0,speed^8,-141.5685218064936
+torque_degree8,Ridge,0.001,speed^1,-11.411366980650772
+torque_degree8,Ridge,0.001,speed^2,5.610383153344513
+torque_degree8,Ridge,0.001,speed^3,2.208827883118999
+torque_degree8,Ridge,0.001,speed^4,3.1454404164941825
+torque_degree8,Ridge,0.001,speed^5,7.534940270313534
+torque_degree8,Ridge,0.001,speed^6,-116.99838781933603
+torque_degree8,Ridge,0.001,speed^7,186.67784984017612
+torque_degree8,Ridge,0.001,speed^8,-83.67949483828961
+torque_degree8,Lasso,0.001,speed^1,-11.236253452279078
+torque_degree8,Lasso,0.001,speed^2,6.105983311350352
+torque_degree8,Lasso,0.001,speed^3,1.1011279717230986
+torque_degree8,Lasso,0.001,speed^4,-6.530347529103712
+torque_degree8,Lasso,0.001,speed^5,0.0
+torque_degree8,Lasso,0.001,speed^6,5.295417046450514
+torque_degree8,Lasso,0.001,speed^7,0.0
+torque_degree8,Lasso,0.001,speed^8,-1.5010082264441682
+torque_degree8,Ridge,0.01,speed^1,-11.542111938711823
+torque_degree8,Ridge,0.01,speed^2,5.772561678786762
+torque_degree8,Ridge,0.01,speed^3,5.7860414800947275
+torque_degree8,Ridge,0.01,speed^4,-4.8484693780707095
+torque_degree8,Ridge,0.01,speed^5,-23.111902315369253
+torque_degree8,Ridge,0.01,speed^6,0.8987491697089167
+torque_degree8,Ridge,0.01,speed^7,55.25779405842929
+torque_degree8,Ridge,0.01,speed^8,-35.122773133875484
+torque_degree8,Lasso,0.01,speed^1,-11.042380417384585
+torque_degree8,Lasso,0.01,speed^2,5.495428768920848
+torque_degree8,Lasso,0.01,speed^3,-0.8881039005937833
+torque_degree8,Lasso,0.01,speed^4,-0.6483474249025363
+torque_degree8,Lasso,0.01,speed^5,-0.0
+torque_degree8,Lasso,0.01,speed^6,0.0
+torque_degree8,Lasso,0.01,speed^7,0.0
+torque_degree8,Lasso,0.01,speed^8,0.32530849714396987
+torque_degree8,Ridge,0.1,speed^1,-11.506748826086044
+torque_degree8,Ridge,0.1,speed^2,6.319503474463921
+torque_degree8,Ridge,0.1,speed^3,5.0822201342752935
+torque_degree8,Ridge,0.1,speed^4,-13.247105521133738
+torque_degree8,Ridge,0.1,speed^5,-6.446451616271775
+torque_degree8,Ridge,0.1,speed^6,11.882801536574126
+torque_degree8,Ridge,0.1,speed^7,15.598694735523983
+torque_degree8,Ridge,0.1,speed^8,-14.543328327150531
+torque_degree8,Lasso,0.1,speed^1,-10.69093864646748
+torque_degree8,Lasso,0.1,speed^2,3.9796043272526216
+torque_degree8,Lasso,0.1,speed^3,-0.0
+torque_degree8,Lasso,0.1,speed^4,-0.0
+torque_degree8,Lasso,0.1,speed^5,-0.0
+torque_degree8,Lasso,0.1,speed^6,-0.0
+torque_degree8,Lasso,0.1,speed^7,-0.0
+torque_degree8,Lasso,0.1,speed^8,-0.0
+torque_degree8,Ridge,1.0,speed^1,-11.295382456690438
+torque_degree8,Ridge,1.0,speed^2,6.181666234429131
+torque_degree8,Ridge,1.0,speed^3,1.95415223627899
+torque_degree8,Ridge,1.0,speed^4,-8.607702109719904
+torque_degree8,Ridge,1.0,speed^5,0.38699668659241454
+torque_degree8,Ridge,1.0,speed^6,4.879475867050576
+torque_degree8,Ridge,1.0,speed^7,4.116298707669809
+torque_degree8,Ridge,1.0,speed^8,-4.401155007349172
+torque_degree8,Lasso,1.0,speed^1,-7.903880268755361
+torque_degree8,Lasso,1.0,speed^2,1.0192485982266346
+torque_degree8,Lasso,1.0,speed^3,0.0
+torque_degree8,Lasso,1.0,speed^4,0.203331045016491
+torque_degree8,Lasso,1.0,speed^5,0.0
+torque_degree8,Lasso,1.0,speed^6,0.0
+torque_degree8,Lasso,1.0,speed^7,0.0
+torque_degree8,Lasso,1.0,speed^8,0.0
+torque_degree8,Ridge,10.0,speed^1,-11.083721753147957
+torque_degree8,Ridge,10.0,speed^2,5.735735311196421
+torque_degree8,Ridge,10.0,speed^3,-0.4002261959904816
+torque_degree8,Ridge,10.0,speed^4,-1.9111822906192752
+torque_degree8,Ridge,10.0,speed^5,-0.4506730458581222
+torque_degree8,Ridge,10.0,speed^6,0.5447982326285847
+torque_degree8,Ridge,10.0,speed^7,0.8126442293550824
+torque_degree8,Ridge,10.0,speed^8,0.018678575522616713
+torque_degree8,Lasso,10.0,speed^1,0.0
+torque_degree8,Lasso,10.0,speed^2,0.0
+torque_degree8,Lasso,10.0,speed^3,0.0
+torque_degree8,Lasso,10.0,speed^4,0.0
+torque_degree8,Lasso,10.0,speed^5,0.0
+torque_degree8,Lasso,10.0,speed^6,0.0
+torque_degree8,Lasso,10.0,speed^7,0.0
+torque_degree8,Lasso,10.0,speed^8,0.0
+torque_degree8,Ridge,100.0,speed^1,-10.680170636418651
+torque_degree8,Ridge,100.0,speed^2,4.510045729673691
+torque_degree8,Ridge,100.0,speed^3,-0.307359946324192
+torque_degree8,Ridge,100.0,speed^4,-0.16286930840711894
+torque_degree8,Ridge,100.0,speed^5,-0.28787804377057086
+torque_degree8,Ridge,100.0,speed^6,-0.08214959850195441
+torque_degree8,Ridge,100.0,speed^7,0.10374875372997285
+torque_degree8,Ridge,100.0,speed^8,0.2265073188577936
+torque_degree8,Lasso,100.0,speed^1,0.0
+torque_degree8,Lasso,100.0,speed^2,0.0
+torque_degree8,Lasso,100.0,speed^3,0.0
+torque_degree8,Lasso,100.0,speed^4,0.0
+torque_degree8,Lasso,100.0,speed^5,0.0
+torque_degree8,Lasso,100.0,speed^6,0.0
+torque_degree8,Lasso,100.0,speed^7,0.0
+torque_degree8,Lasso,100.0,speed^8,0.0
+torque_degree8_80rows,Linear,0.0,speed^1,-11.364467123348755
+torque_degree8_80rows,Linear,0.0,speed^2,-10.541822415548697
+torque_degree8_80rows,Linear,0.0,speed^3,-41.011110889952334
+torque_degree8_80rows,Linear,0.0,speed^4,400.41882165973055
+torque_degree8_80rows,Linear,0.0,speed^5,-143.5347257795556
+torque_degree8_80rows,Linear,0.0,speed^6,-2272.4759887896844
+torque_degree8_80rows,Linear,0.0,speed^7,3887.7429103263958
+torque_degree8_80rows,Linear,0.0,speed^8,-1816.2003931098657
+torque_degree8_80rows,Ridge,0.0,speed^1,-11.364467123348755
+torque_degree8_80rows,Ridge,0.0,speed^2,-10.541822415548697
+torque_degree8_80rows,Ridge,0.0,speed^3,-41.011110889952334
+torque_degree8_80rows,Ridge,0.0,speed^4,400.41882165973055
+torque_degree8_80rows,Ridge,0.0,speed^5,-143.5347257795556
+torque_degree8_80rows,Ridge,0.0,speed^6,-2272.4759887896844
+torque_degree8_80rows,Ridge,0.0,speed^7,3887.7429103263958
+torque_degree8_80rows,Ridge,0.0,speed^8,-1816.2003931098657
+torque_degree8_80rows,Lasso,0.0,speed^1,-11.364467123348755
+torque_degree8_80rows,Lasso,0.0,speed^2,-10.541822415548697
+torque_degree8_80rows,Lasso,0.0,speed^3,-41.011110889952334
+torque_degree8_80rows,Lasso,0.0,speed^4,400.41882165973055
+torque_degree8_80rows,Lasso,0.0,speed^5,-143.5347257795556
+torque_degree8_80rows,Lasso,0.0,speed^6,-2272.4759887896844
+torque_degree8_80rows,Lasso,0.0,speed^7,3887.7429103263958
+torque_degree8_80rows,Lasso,0.0,speed^8,-1816.2003931098657
+torque_degree8_80rows,Ridge,0.001,speed^1,-12.906081076251501
+torque_degree8_80rows,Ridge,0.001,speed^2,11.93981778441061
+torque_degree8_80rows,Ridge,0.001,speed^3,-5.779627222629296
+torque_degree8_80rows,Ridge,0.001,speed^4,-39.06032165383985
+torque_degree8_80rows,Ridge,0.001,speed^5,46.71523306546315
+torque_degree8_80rows,Ridge,0.001,speed^6,3.421869080172176
+torque_degree8_80rows,Ridge,0.001,speed^7,19.979326844310993
+torque_degree8_80rows,Ridge,0.001,speed^8,-31.1147244981043
+torque_degree8_80rows,Lasso,0.001,speed^1,-13.130316760580232
+torque_degree8_80rows,Lasso,0.001,speed^2,9.061159642827148
+torque_degree8_80rows,Lasso,0.001,speed^3,-4.389483694211297
+torque_degree8_80rows,Lasso,0.001,speed^4,-19.921990997267134
+torque_degree8_80rows,Lasso,0.001,speed^5,29.241150115793364
+torque_degree8_80rows,Lasso,0.001,speed^6,0.0
+torque_degree8_80rows,Lasso,0.001,speed^7,0.0
+torque_degree8_80rows,Lasso,0.001,speed^8,-7.795886940103534
+torque_degree8_80rows,Ridge,0.01,speed^1,-13.216656263224706
+torque_degree8_80rows,Ridge,0.01,speed^2,7.654534829195301
+torque_degree8_80rows,Ridge,0.01,speed^3,-3.013519061871928
+torque_degree8_80rows,Ridge,0.01,speed^4,-9.928795289296827
+torque_degree8_80rows,Ridge,0.01,speed^5,12.164757013253586
+torque_degree8_80rows,Ridge,0.01,speed^6,3.3903225184067507
+torque_degree8_80rows,Ridge,0.01,speed^7,3.1053003137072333
+torque_degree8_80rows,Ridge,0.01,speed^8,-7.141709291069729
+torque_degree8_80rows,Lasso,0.01,speed^1,-13.646652416491412
+torque_degree8_80rows,Lasso,0.01,speed^2,5.589524088161837
+torque_degree8_80rows,Lasso,0.01,speed^3,-0.0
+torque_degree8_80rows,Lasso,0.01,speed^4,0.0
+torque_degree8_80rows,Lasso,0.01,speed^5,0.0
+torque_degree8_80rows,Lasso,0.01,speed^6,0.0
+torque_degree8_80rows,Lasso,0.01,speed^7,0.8082751694198375
+torque_degree8_80rows,Lasso,0.01,speed^8,0.0956229672062314
+torque_degree8_80rows,Ridge,0.1,speed^1,-13.310159755441802
+torque_degree8_80rows,Ridge,0.1,speed^2,6.116984392565824
+torque_degree8_80rows,Ridge,0.1,speed^3,-1.9149754823711134
+torque_degree8_80rows,Ridge,0.1,speed^4,-0.40669373273143
+torque_degree8_80rows,Ridge,0.1,speed^5,1.5454116179652304
+torque_degree8_80rows,Ridge,0.1,speed^6,0.784318673380512
+torque_degree8_80rows,Ridge,0.1,speed^7,0.6424137396049655
+torque_degree8_80rows,Ridge,0.1,speed^8,-0.5059153477849605
+torque_degree8_80rows,Lasso,0.1,speed^1,-13.221180447751065
+torque_degree8_80rows,Lasso,0.1,speed^2,5.112003792428503
+torque_degree8_80rows,Lasso,0.1,speed^3,0.0
+torque_degree8_80rows,Lasso,0.1,speed^4,0.0
+torque_degree8_80rows,Lasso,0.1,speed^5,0.0
+torque_degree8_80rows,Lasso,0.1,speed^6,0.0
+torque_degree8_80rows,Lasso,0.1,speed^7,0.732582686977005
+torque_degree8_80rows,Lasso,0.1,speed^8,0.23576328689122206
+torque_degree8_80rows,Ridge,1.0,speed^1,-12.926855970906884
+torque_degree8_80rows,Ridge,1.0,speed^2,4.887018226459816
+torque_degree8_80rows,Ridge,1.0,speed^3,-1.1179560759514522
+torque_degree8_80rows,Ridge,1.0,speed^4,0.7833215894304869
+torque_degree8_80rows,Ridge,1.0,speed^5,0.40122104470005737
+torque_degree8_80rows,Ridge,1.0,speed^6,0.4392861152333716
+torque_degree8_80rows,Ridge,1.0,speed^7,0.3311191701512656
+torque_degree8_80rows,Ridge,1.0,speed^8,0.1984964124030936
+torque_degree8_80rows,Lasso,1.0,speed^1,-8.968702937559305
+torque_degree8_80rows,Lasso,1.0,speed^2,0.33981069495338984
+torque_degree8_80rows,Lasso,1.0,speed^3,0.0
+torque_degree8_80rows,Lasso,1.0,speed^4,0.0
+torque_degree8_80rows,Lasso,1.0,speed^5,0.0
+torque_degree8_80rows,Lasso,1.0,speed^6,0.0
+torque_degree8_80rows,Lasso,1.0,speed^7,0.0
+torque_degree8_80rows,Lasso,1.0,speed^8,1.6115940415572583
+torque_degree8_80rows,Ridge,10.0,speed^1,-9.7868339896548
+torque_degree8_80rows,Ridge,10.0,speed^2,1.4915543007641305
+torque_degree8_80rows,Ridge,10.0,speed^3,-1.0236294893446478
+torque_degree8_80rows,Ridge,10.0,speed^4,0.5108037181157044
+torque_degree8_80rows,Ridge,10.0,speed^5,0.44634665072694213
+torque_degree8_80rows,Ridge,10.0,speed^6,0.6540034476888218
+torque_degree8_80rows,Ridge,10.0,speed^7,0.6820777770742098
+torque_degree8_80rows,Ridge,10.0,speed^8,0.709359198078502
+torque_degree8_80rows,Lasso,10.0,speed^1,0.0
+torque_degree8_80rows,Lasso,10.0,speed^2,0.0
+torque_degree8_80rows,Lasso,10.0,speed^3,0.0
+torque_degree8_80rows,Lasso,10.0,speed^4,0.0
+torque_degree8_80rows,Lasso,10.0,speed^5,0.0
+torque_degree8_80rows,Lasso,10.0,speed^6,0.0
+torque_degree8_80rows,Lasso,10.0,speed^7,0.0
+torque_degree8_80rows,Lasso,10.0,speed^8,0.0
+torque_degree8_80rows,Ridge,100.0,speed^1,-3.54366287197576
+torque_degree8_80rows,Ridge,100.0,speed^2,-0.5077694872123044
+torque_degree8_80rows,Ridge,100.0,speed^3,-0.7739741205468355
+torque_degree8_80rows,Ridge,100.0,speed^4,-0.15666843227234165
+torque_degree8_80rows,Ridge,100.0,speed^5,-0.015144227348636581
+torque_degree8_80rows,Ridge,100.0,speed^6,0.13947048516688984
+torque_degree8_80rows,Ridge,100.0,speed^7,0.21365328282884566
+torque_degree8_80rows,Ridge,100.0,speed^8,0.26617575517205994
+torque_degree8_80rows,Lasso,100.0,speed^1,0.0
+torque_degree8_80rows,Lasso,100.0,speed^2,0.0
+torque_degree8_80rows,Lasso,100.0,speed^3,0.0
+torque_degree8_80rows,Lasso,100.0,speed^4,0.0
+torque_degree8_80rows,Lasso,100.0,speed^5,0.0
+torque_degree8_80rows,Lasso,100.0,speed^6,0.0
+torque_degree8_80rows,Lasso,100.0,speed^7,0.0
+torque_degree8_80rows,Lasso,100.0,speed^8,0.0
+tool_wear,Linear,0.0,Air temperature [K],-1.1334456449162291
+tool_wear,Linear,0.0,Process temperature [K],2.311270055641327
+tool_wear,Linear,0.0,Rotational speed [rpm],-1.2106397556835315
+tool_wear,Linear,0.0,Torque [Nm],-1.6610718618375029
+tool_wear,Ridge,0.0,Air temperature [K],-1.1334456449162291
+tool_wear,Ridge,0.0,Process temperature [K],2.311270055641327
+tool_wear,Ridge,0.0,Rotational speed [rpm],-1.2106397556835315
+tool_wear,Ridge,0.0,Torque [Nm],-1.6610718618375029
+tool_wear,Lasso,0.0,Air temperature [K],-1.1334456449162291
+tool_wear,Lasso,0.0,Process temperature [K],2.311270055641327
+tool_wear,Lasso,0.0,Rotational speed [rpm],-1.2106397556835315
+tool_wear,Lasso,0.0,Torque [Nm],-1.6610718618375029
+tool_wear,Ridge,0.001,Air temperature [K],-1.1334441152241514
+tool_wear,Ridge,0.001,Process temperature [K],2.3112684362406792
+tool_wear,Ridge,0.001,Rotational speed [rpm],-1.2106385910373128
+tool_wear,Ridge,0.001,Torque [Nm],-1.6610706531321044
+tool_wear,Lasso,0.001,Air temperature [K],-1.1270072849297526
+tool_wear,Lasso,0.001,Process temperature [K],2.3048460991506063
+tool_wear,Lasso,0.001,Rotational speed [rpm],-1.2048731956789995
+tool_wear,Lasso,0.001,Torque [Nm],-1.655267524864022
+tool_wear,Ridge,0.01,Air temperature [K],-1.1334303481246348
+tool_wear,Ridge,0.01,Process temperature [K],2.311253861764589
+tool_wear,Ridge,0.01,Rotational speed [rpm],-1.2106281093091213
+tool_wear,Ridge,0.01,Torque [Nm],-1.6610597748724176
+tool_wear,Lasso,0.01,Air temperature [K],-1.0691913260631551
+tool_wear,Lasso,0.01,Process temperature [K],2.2471395052842635
+tool_wear,Lasso,0.01,Rotational speed [rpm],-1.1529852058484837
+tool_wear,Lasso,0.01,Torque [Nm],-1.603038518098075
+tool_wear,Ridge,0.1,Air temperature [K],-1.1332926899223994
+tool_wear,Ridge,0.1,Process temperature [K],2.3111081298480567
+tool_wear,Ridge,0.1,Rotational speed [rpm],-1.2105233007129033
+tool_wear,Ridge,0.1,Torque [Nm],-1.6609510010704835
+tool_wear,Lasso,0.1,Air temperature [K],-0.4941774136637412
+tool_wear,Lasso,0.1,Process temperature [K],1.6727264762225313
+tool_wear,Lasso,0.1,Rotational speed [rpm],-0.6350194176115982
+tool_wear,Lasso,0.1,Torque [Nm],-1.0815258052247412
+tool_wear,Ridge,1.0,Air temperature [K],-1.1319173860256324
+tool_wear,Ridge,1.0,Process temperature [K],2.3096520939527703
+tool_wear,Ridge,1.0,Rotational speed [rpm],-1.2094760826029567
+tool_wear,Ridge,1.0,Torque [Nm],-1.6598641418193445
+tool_wear,Lasso,1.0,Air temperature [K],0.0
+tool_wear,Lasso,1.0,Process temperature [K],0.3597609152935113
+tool_wear,Lasso,1.0,Rotational speed [rpm],0.0
+tool_wear,Lasso,1.0,Torque [Nm],-0.0
+tool_wear,Ridge,10.0,Air temperature [K],-1.1182910009322276
+tool_wear,Ridge,10.0,Process temperature [K],2.295218903779004
+tool_wear,Ridge,10.0,Rotational speed [rpm],-1.19908997528061
+tool_wear,Ridge,10.0,Torque [Nm],-1.649082706687212
+tool_wear,Lasso,10.0,Air temperature [K],0.0
+tool_wear,Lasso,10.0,Process temperature [K],0.0
+tool_wear,Lasso,10.0,Rotational speed [rpm],0.0
+tool_wear,Lasso,10.0,Torque [Nm],0.0
+tool_wear,Ridge,100.0,Air temperature [K],-0.9936308636539535
+tool_wear,Ridge,100.0,Process temperature [K],2.1625425973281773
+tool_wear,Ridge,100.0,Rotational speed [rpm],-1.1031791442284904
+tool_wear,Ridge,100.0,Torque [Nm],-1.549319619425577
+tool_wear,Lasso,100.0,Air temperature [K],0.0
+tool_wear,Lasso,100.0,Process temperature [K],0.0
+tool_wear,Lasso,100.0,Rotational speed [rpm],0.0
+tool_wear,Lasso,100.0,Torque [Nm],0.0

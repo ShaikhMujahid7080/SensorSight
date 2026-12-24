@@ -1,0 +1,108 @@
+SensorSight Day 10 regularization
+Training-only preprocessing; validation scores select alpha.
+Test split held out. Alpha 0 uses the equivalent OLS solution for both penalties.
+Torque uses degree 8; the 80-row experiment uses a fixed training subset (seed 1010).
+The tool-wear target has different units and is evaluated separately.
+
+torque_degree8
+ model  alpha  train_r2  train_mse     val_r2  val_mse  nonzero_coefficients  converged
+Linear      0   0.79113     20.111    0.76584   23.168                     8       True
+ Ridge      0   0.79113     20.111    0.76584   23.168                     8       True
+ Lasso      0   0.79113     20.111    0.76584   23.168                     8       True
+ Ridge  0.001   0.79105     20.119    0.76569   23.183                     8       True
+ Lasso  0.001    0.7902     20.201    0.76704    23.05                     6       True
+ Ridge   0.01   0.79086     20.137    0.76573   23.179                     8       True
+ Lasso   0.01   0.78961     20.257    0.76622   23.131                     5       True
+ Ridge    0.1    0.7907     20.153    0.76637   23.116                     8       True
+ Lasso    0.1   0.78707     20.503     0.7611   23.637                     2       True
+ Ridge      1   0.79036     20.185    0.76693    23.06                     8       True
+ Lasso      1   0.72346     26.627      0.704   29.286                     3       True
+ Ridge     10   0.78986     20.233    0.76676   23.077                     8       True
+ Lasso     10         0     96.286 -0.0010498   99.045                     0       True
+ Ridge    100   0.78812     20.401    0.76316   23.433                     8       True
+ Lasso    100         0     96.286 -0.0010498   99.045                     0       True
+Best converged positive-alpha Ridge: alpha=1, validation MSE=23.06
+Best converged positive-alpha Lasso: alpha=0.001, validation MSE=23.05
+
+torque_degree8_80rows
+ model  alpha  train_r2  train_mse      val_r2    val_mse  nonzero_coefficients  converged
+Linear      0   0.78016     26.625 -3.1505e+05 3.1172e+07                     8       True
+ Ridge      0   0.78016     26.625 -3.1505e+05 3.1172e+07                     8       True
+ Lasso      0   0.78016     26.625 -3.1505e+05 3.1172e+07                     8       True
+ Ridge  0.001   0.76995     27.861     -619.34      61377                     8       True
+ Lasso  0.001   0.76911     27.963      -62.94     6326.2                     6       True
+ Ridge   0.01   0.76855     28.031     -27.979     2867.2                     8       True
+ Lasso   0.01   0.76761     28.145    -0.80647     178.73                     4       True
+ Ridge    0.1   0.76785     28.116     0.15623     83.483                     8       True
+ Lasso    0.1   0.76685     28.237     -1.2148     219.13                     4       True
+ Ridge      1   0.76648     28.281     -1.0977     207.54                     8       True
+ Lasso      1   0.69074     37.455      -7.949     885.42                     3       True
+ Ridge     10   0.72418     33.404     -6.3293     725.17                     8       True
+ Lasso     10         0     121.11  -0.0088183     99.813                     0       True
+ Ridge    100   0.43451     68.486   -0.072994     106.16                     8       True
+ Lasso    100         0     121.11  -0.0088183     99.813                     0       True
+Best converged positive-alpha Ridge: alpha=0.1, validation MSE=83.483
+Best converged positive-alpha Lasso: alpha=10, validation MSE=99.813
+
+tool_wear
+ model  alpha   train_r2  train_mse      val_r2  val_mse  nonzero_coefficients  converged
+Linear      0 0.00077566     4008.8   0.0017289   4033.7                     4       True
+ Ridge      0 0.00077566     4008.8   0.0017289   4033.7                     4       True
+ Lasso      0 0.00077566     4008.8   0.0017289   4033.7                     4       True
+ Ridge  0.001 0.00077566     4008.8   0.0017289   4033.7                     4       True
+ Lasso  0.001 0.00077566     4008.8    0.001729   4033.7                     4       True
+ Ridge   0.01 0.00077566     4008.8   0.0017289   4033.7                     4       True
+ Lasso   0.01 0.00077505     4008.8   0.0017296   4033.7                     4       True
+ Ridge    0.1 0.00077566     4008.8   0.0017289   4033.7                     4       True
+ Lasso    0.1   0.000715     4009.1   0.0016843   4033.9                     4       True
+ Ridge      1 0.00077566     4008.8   0.0017288   4033.7                     4       True
+ Lasso      1 0.00021161     4011.1  0.00040171   4039.1                     1       True
+ Ridge     10 0.00077563     4008.8   0.0017281   4033.7                     4       True
+ Lasso     10          0     4011.9 -1.5743e-05   4040.8                     0       True
+ Ridge    100 0.00077298     4008.8   0.0017185   4033.8                     4       True
+ Lasso    100          0     4011.9 -1.5743e-05   4040.8                     0       True
+Best converged positive-alpha Ridge: alpha=0.001, validation MSE=4033.7
+Best converged positive-alpha Lasso: alpha=0.01, validation MSE=4033.7
+
+Unregularized degree comparison
+ sample  degree  train_mse    val_mse  train_r2      val_r2
+   full       1     30.484      30.91    0.6834     0.68759
+   full       2     20.441      23.59    0.7877     0.76157
+   full       3     20.273     23.093   0.78945      0.7666
+   full       4     20.268     23.079   0.78951     0.76674
+   full       5     20.203      23.04   0.79018     0.76713
+   full       6     20.188     23.038   0.79034     0.76715
+   full       7     20.156     23.183   0.79066     0.76569
+   full       8     20.111     23.168   0.79113     0.76584
+   full       9     20.057      23.16    0.7917     0.76592
+   full      10     20.023     23.288   0.79205     0.76463
+80 rows       1     44.957     32.057   0.62879       0.676
+80 rows       2     28.325     29.661   0.76612     0.70022
+80 rows       3     28.206     35.104    0.7671     0.64521
+80 rows       4     28.138     58.466   0.76766     0.40908
+80 rows       5      28.08     328.44   0.76814     -2.3196
+80 rows       6     27.831     7094.8    0.7702     -70.707
+80 rows       7      27.79      36437   0.77054     -367.27
+80 rows       8     26.625 3.1172e+07   0.78016 -3.1505e+05
+80 rows       9     23.876 1.7781e+09   0.80285 -1.7971e+07
+80 rows      10     23.518 6.0531e+09   0.80581 -6.1179e+07
+
+Lasso coefficient examples (standardized features)
+torque_degree8, alpha=0.001: [-11.2363   6.106    1.1011  -6.5303   0.       5.2954   0.      -1.501 ], exact zeros=2
+torque_degree8, alpha=0.1: [-10.6909   3.9796  -0.      -0.      -0.      -0.      -0.      -0.    ], exact zeros=6
+torque_degree8, alpha=10: [0. 0. 0. 0. 0. 0. 0. 0.], exact zeros=8
+torque_degree8_80rows, alpha=0.001: [-13.1303   9.0612  -4.3895 -19.922   29.2412   0.       0.      -7.7959], exact zeros=2
+torque_degree8_80rows, alpha=0.1: [-13.2212   5.112    0.       0.       0.       0.       0.7326   0.2358], exact zeros=4
+torque_degree8_80rows, alpha=10: [0. 0. 0. 0. 0. 0. 0. 0.], exact zeros=8
+tool_wear, alpha=0.001: [-1.127   2.3048 -1.2049 -1.6553], exact zeros=0
+tool_wear, alpha=0.1: [-0.4942  1.6727 -0.635  -1.0815], exact zeros=0
+tool_wear, alpha=10: [0. 0. 0. 0.], exact zeros=4
+
+Lasso coefficients at each alpha are in day10_coefficients.csv.
+Feature order is recorded in the coefficient CSV.
+The full-data degree sweep shows lower training error with only modest validation changes.
+The 80-row degree sweep shows severe extrapolation and high variance at high degrees.
+Regularization reduces that instability; a lower-degree model can still perform better.
+Ridge uses squared L2 penalty; Lasso uses L1 penalty. Their alpha scales differ.
+Inspect convergence flags before interpreting Lasso scores. High degree features can be collinear.
+The smaller sample illustrates variance; the full-data results may show less overfitting.

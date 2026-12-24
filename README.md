@@ -133,6 +133,24 @@ held out. Compare R² within the same target.
 See `reports/day09_summary.txt`, `reports/day09_metrics.csv`,
 `reports/figures/day09/`, and `notebooks/Day09_regression.ipynb`.
 
+## Day 10: Regularization and generalization
+
+Run the Linear, Ridge and Lasso validation sweeps with
+
+```powershell
+.venv\Scripts\python.exe main_day10.py
+```
+
+The workflow uses the saved Day 08 split, fits feature scaling on training
+rows only, and keeps the test split held out. It compares degree-eight
+speed-to-torque models and four-sensor tool-wear models. A separate fixed
+80-row training experiment illustrates high-degree extrapolation.
+
+See `reports/day10_summary.txt`, `reports/day10_alpha_sweep.csv`,
+`reports/day10_coefficients.csv`, `reports/day10_degree_comparison.csv`,
+and `reports/figures/day10/` for results. The notebook is
+`notebooks/Day10_regularization.ipynb`.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
@@ -143,3 +161,4 @@ See `reports/day09_summary.txt`, `reports/day09_metrics.csv`,
 - [x] Day 07: Statistical profiles, correlation analysis, Bayes examples, Phase 1 report
 - [x] Day 08: Reusable preprocessing pipeline, stratified splits, scaling comparison
 - [x] Day 09: Regression, gradient descent, validation metrics and residuals
+- [x] Day 10: Regularization, alpha sweeps, coefficient paths and generalization
