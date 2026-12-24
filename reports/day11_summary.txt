@@ -1,0 +1,18 @@
+SensorSight Day 11 logistic regression
+Training: 6987 rows, 244 failures (3.49%)
+Validation: 1497 rows, 52 failures (3.47%)
+Always-healthy validation accuracy: 96.53%
+Target: any positive TWF/HDF/PWF/OSF/RNF flag. Test split held out.
+Preprocessing and both classifiers fit on training rows only.
+
+                  model  threshold   tn  fp  fn  tp  precision  recall     f1  roc_auc  average_precision
+             Unweighted     0.5000 1439   6  45   7     0.5385  0.1346 0.2154   0.9173             0.3651
+               Balanced     0.5000 1159 286   6  46     0.1386  0.8846 0.2396   0.9194             0.3335
+Balanced recall-focused     0.4578 1110 335   5  47     0.1230  0.9038 0.2166   0.9194             0.3335
+
+Selected balanced threshold: 0.457797
+Maximize validation precision with recall >= 0.90 and threshold < 0.5.
+Selected threshold catches 47 failures, misses 5, and triggers 335 false alarms.
+Missed failures can be costly. Review the inspection workload before deploying.
+Threshold selection uses validation labels; final performance needs an untouched test set.
+Balanced probabilities may be uncalibrated; validate calibration before interpreting risk.

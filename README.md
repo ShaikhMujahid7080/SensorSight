@@ -151,6 +151,25 @@ See `reports/day10_summary.txt`, `reports/day10_alpha_sweep.csv`,
 and `reports/figures/day10/` for results. The notebook is
 `notebooks/Day10_regularization.ipynb`.
 
+## Day 11: Logistic regression
+
+Train and evaluate the binary classifiers with
+
+```powershell
+.venv\Scripts\python.exe main_day11.py
+```
+
+The target is any positive failure-mode flag, consistent with Day 08. The
+script fits the Day 08 preprocessing pipeline on training rows and compares
+unweighted and balanced logistic regression on validation rows. It selects a
+balanced-model threshold that maximizes validation precision while achieving
+at least 90% recall below 0.5. The test split remains held out.
+
+See `reports/day11_summary.txt`, `reports/day11_metrics.csv`,
+`reports/figures/day11/`, and `notebooks/Day11_logistic_regression.ipynb`.
+The fitted balanced pipeline and threshold are saved in `models/`.
+Class-weighted probabilities may need calibration before use as risk estimates.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
@@ -162,3 +181,4 @@ and `reports/figures/day10/` for results. The notebook is
 - [x] Day 08: Reusable preprocessing pipeline, stratified splits, scaling comparison
 - [x] Day 09: Regression, gradient descent, validation metrics and residuals
 - [x] Day 10: Regularization, alpha sweeps, coefficient paths and generalization
+- [x] Day 11: Logistic regression, confusion matrices, ROC and precision-recall analysis

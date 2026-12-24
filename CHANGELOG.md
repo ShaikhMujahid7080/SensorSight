@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and 
 - Added Day 09 NumPy gradient descent, linear and polynomial regression workflow, validation metrics, residual plots, and notebook.
 - Installed Scikit-learn and generated the Day 08 fitted preprocessing artifact and verified summary.
 - Added Day 10 Ridge and Lasso validation sweeps, polynomial degree experiments, coefficient plots, reports, and notebook.
+- Added Day 11 logistic classifiers, validation threshold selection, metrics, ROC and precision-recall plots, and notebook.
 
 ### Changed
 - Improved project configuration.
