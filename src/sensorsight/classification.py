@@ -1,7 +1,11 @@
 """Binary logistic regression and validation threshold utilities."""
 
+from time import perf_counter
+
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import GaussianNB
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import precision_recall_curve
 from sklearn.pipeline import Pipeline
 
@@ -46,3 +50,20 @@ def recall_focused_threshold(y_true, probabilities, min_recall=0.90):
         raise ValueError("No threshold meets the requested recall.")
     best = max(eligible, key=lambda i: (precision[i], thresholds[i]))
     return float(thresholds[best])
+
+
+def train_knn(X_train, y_train, k=5):
+    """Return a fitted Euclidean KNN classifier and fit time in seconds."""
+    model = KNeighborsClassifier(n_neighbors=k, metric="minkowski", p=2,
+                                 algorithm="brute", n_jobs=1)
+    start = perf_counter()
+    model.fit(X_train, y_train)
+    return model, perf_counter() - start
+
+
+def train_naive_bayes(X_train, y_train):
+    """Return a fitted Gaussian NB classifier and fit time in seconds."""
+    model = GaussianNB()
+    start = perf_counter()
+    model.fit(X_train, y_train)
+    return model, perf_counter() - start

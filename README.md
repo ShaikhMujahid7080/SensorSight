@@ -170,6 +170,25 @@ See `reports/day11_summary.txt`, `reports/day11_metrics.csv`,
 The fitted balanced pipeline and threshold are saved in `models/`.
 Class-weighted probabilities may need calibration before use as risk estimates.
 
+## Day 12: KNN and Gaussian Naive Bayes
+
+Run the validation comparison with
+
+```powershell
+.venv\Scripts\python.exe main_day12.py
+```
+
+The script reuses the Day 11 training-fitted preprocessing pipeline and
+logistic baseline. KNN selects k by validation F1, with recall and smaller k
+as tie breakers. Gaussian NB uses the same scaled features, including
+one-hot Type columns as continuous approximations. The test split remains held
+out. Timing excludes preprocessing and uses five warm prediction runs.
+
+See `reports/day12_summary.txt`, `reports/day12_k_sweep.csv`,
+`reports/day12_metrics.csv`, `reports/day12_speed_comparison.csv`,
+`reports/figures/day12/`, and `notebooks/Day12_knn_naive_bayes.ipynb`.
+The Day 11 model is regenerated from training rows if its saved file is absent.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
@@ -182,3 +201,4 @@ Class-weighted probabilities may need calibration before use as risk estimates.
 - [x] Day 09: Regression, gradient descent, validation metrics and residuals
 - [x] Day 10: Regularization, alpha sweeps, coefficient paths and generalization
 - [x] Day 11: Logistic regression, confusion matrices, ROC and precision-recall analysis
+- [x] Day 12: KNN, Gaussian Naive Bayes, validation and timing comparison
