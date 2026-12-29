@@ -8,6 +8,8 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import precision_recall_curve
 from sklearn.pipeline import Pipeline
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
 
 from sensorsight.pipeline import build_preprocessing_pipeline
 
@@ -67,3 +69,14 @@ def train_naive_bayes(X_train, y_train):
     start = perf_counter()
     model.fit(X_train, y_train)
     return model, perf_counter() - start
+
+
+def train_decision_tree(X_train, y_train, criterion="gini", max_depth=5):
+    """Fit a balanced decision tree on preprocessed training features."""
+    return DecisionTreeClassifier(criterion=criterion, max_depth=max_depth,
+                                  class_weight="balanced", random_state=1313).fit(X_train, y_train)
+
+
+def train_svm(X_train, y_train, kernel="rbf"):
+    """Fit a balanced support vector classifier on scaled training features."""
+    return SVC(kernel=kernel, C=1.0, gamma="scale", class_weight="balanced").fit(X_train, y_train)

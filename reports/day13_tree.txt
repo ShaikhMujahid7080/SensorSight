@@ -1,0 +1,91 @@
+|--- Rotational speed [rpm] <= -0.84
+|   |--- Air temperature [K] <= 0.77
+|   |   |--- Torque [Nm] <= 2.12
+|   |   |   |--- Tool wear [min] <= 1.18
+|   |   |   |   |--- Torque [Nm] <= 0.80
+|   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |--- Torque [Nm] >  0.80
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- Tool wear [min] >  1.18
+|   |   |   |   |--- Type_M <= 0.50
+|   |   |   |   |   |--- truncated branch of depth 8
+|   |   |   |   |--- Type_M >  0.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- Torque [Nm] >  2.12
+|   |   |   |--- Torque [Nm] <= 2.56
+|   |   |   |   |--- Tool wear [min] <= 1.05
+|   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |   |--- Tool wear [min] >  1.05
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- Torque [Nm] >  2.56
+|   |   |   |   |--- Process temperature [K] <= 1.21
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- Process temperature [K] >  1.21
+|   |   |   |   |   |--- class: 0
+|   |--- Air temperature [K] >  0.77
+|   |   |--- Process temperature [K] <= 1.45
+|   |   |   |--- Air temperature [K] <= 1.27
+|   |   |   |   |--- Process temperature [K] <= 0.70
+|   |   |   |   |   |--- truncated branch of depth 11
+|   |   |   |   |--- Process temperature [K] >  0.70
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- Air temperature [K] >  1.27
+|   |   |   |   |--- Rotational speed [rpm] <= -0.89
+|   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |--- Rotational speed [rpm] >  -0.89
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- Process temperature [K] >  1.45
+|   |   |   |--- Torque [Nm] <= 1.53
+|   |   |   |   |--- Process temperature [K] <= 1.52
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- Process temperature [K] >  1.52
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- Torque [Nm] >  1.53
+|   |   |   |   |--- Tool wear [min] <= 1.35
+|   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |--- Tool wear [min] >  1.35
+|   |   |   |   |   |--- class: 1
+|--- Rotational speed [rpm] >  -0.84
+|   |--- Tool wear [min] <= 1.48
+|   |   |--- Torque [Nm] <= -2.48
+|   |   |   |--- Torque [Nm] <= -2.69
+|   |   |   |   |--- Air temperature [K] <= 1.97
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- Air temperature [K] >  1.97
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- Torque [Nm] >  -2.69
+|   |   |   |   |--- Rotational speed [rpm] <= 4.06
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- Rotational speed [rpm] >  4.06
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- Torque [Nm] >  -2.48
+|   |   |   |--- Torque [Nm] <= 1.79
+|   |   |   |   |--- Process temperature [K] <= 0.64
+|   |   |   |   |   |--- truncated branch of depth 12
+|   |   |   |   |--- Process temperature [K] >  0.64
+|   |   |   |   |   |--- truncated branch of depth 15
+|   |   |   |--- Torque [Nm] >  1.79
+|   |   |   |   |--- Air temperature [K] <= -1.04
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- Air temperature [K] >  -1.04
+|   |   |   |   |   |--- truncated branch of depth 13
+|   |--- Tool wear [min] >  1.48
+|   |   |--- Torque [Nm] <= 1.24
+|   |   |   |--- Tool wear [min] <= 1.84
+|   |   |   |   |--- Torque [Nm] <= 0.83
+|   |   |   |   |   |--- truncated branch of depth 15
+|   |   |   |   |--- Torque [Nm] >  0.83
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- Tool wear [min] >  1.84
+|   |   |   |   |--- Air temperature [K] <= 1.37
+|   |   |   |   |   |--- truncated branch of depth 9
+|   |   |   |   |--- Air temperature [K] >  1.37
+|   |   |   |   |   |--- class: 0
+|   |   |--- Torque [Nm] >  1.24
+|   |   |   |--- Rotational speed [rpm] <= -0.80
+|   |   |   |   |--- class: 0
+|   |   |   |--- Rotational speed [rpm] >  -0.80
+|   |   |   |   |--- Rotational speed [rpm] <= -0.36
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- Rotational speed [rpm] >  -0.36
+|   |   |   |   |   |--- class: 0

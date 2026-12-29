@@ -1,0 +1,11 @@
+{
+  "model_sha256": "e1f6d05b859d43463b615b0cb255d12965714f4d70b0e0030e91297186400a36",
+  "criterion": "entropy",
+  "depth": "None",
+  "selection_rule": "Highest tree validation F1, then recall, then smaller depth",
+  "validation": {
+    "precision": 0.56,
+    "recall": 0.5384615384615384,
+    "f1": 0.5490196078431373
+  }
+}

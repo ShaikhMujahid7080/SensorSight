@@ -1,0 +1,86 @@
+SensorSight Day 13: Decision Trees and SVM
+Target: any positive TWF/HDF/PWF/OSF/RNF flag. Training-fitted Day 11 preprocessing reused.
+Training: 6987 rows, 244 failures. Validation: 1497 rows, 52 failures.
+All trees and SVMs use balanced class weights. SVM C=1, RBF gamma=scale.
+Selected tree: entropy, depth=None, F1=0.5490.
+Selection uses validation F1, then recall, then smaller depth.
+Root split feature: Rotational speed [rpm] (numeric splits use standardized values).
+Top feature importances:
+                feature  importance
+            Torque [Nm]    0.310886
+ Rotational speed [rpm]    0.275803
+        Tool wear [min]    0.229804
+    Air temperature [K]    0.109965
+Process temperature [K]    0.058446
+                 Type_M    0.007488
+                 Type_L    0.004079
+                 Type_H    0.003529
+
+Depth sweep
+criterion depth         model   tn  fp  fn  tp  precision  recall     f1  accuracy  train_f1  leaves
+     gini     2 Decision Tree 1178 267  10  42     0.1359  0.8077 0.2327    0.8150    0.2336       4
+     gini     3 Decision Tree 1315 130  20  32     0.1975  0.6154 0.2991    0.8998    0.3802       8
+     gini     5 Decision Tree 1301 144   9  43     0.2299  0.8269 0.3598    0.8978    0.4423      29
+     gini     8 Decision Tree 1353  92  18  34     0.2698  0.6538 0.3820    0.9265    0.5430      95
+     gini  None Decision Tree 1425  20  27  25     0.5556  0.4808 0.5155    0.9686    1.0000     259
+  entropy     2 Decision Tree 1178 267  10  42     0.1359  0.8077 0.2327    0.8150    0.2336       4
+  entropy     3 Decision Tree 1314 131  18  34     0.2061  0.6538 0.3134    0.9005    0.3755       8
+  entropy     5 Decision Tree 1316 129   8  44     0.2543  0.8462 0.3911    0.9085    0.4542      31
+  entropy     8 Decision Tree 1338 107  17  35     0.2465  0.6731 0.3608    0.9172    0.4943      94
+  entropy  None Decision Tree 1423  22  24  28     0.5600  0.5385 0.5490    0.9693    1.0000     216
+
+Validation comparison
+                   model   tn  fp  fn  tp  precision  recall     f1  accuracy
+Logistic (balanced, 0.5) 1159 286   6  46     0.1386  0.8846 0.2396    0.8049
+               KNN (k=3) 1437   8  34  18     0.6923  0.3462 0.4615    0.9719
+             Gaussian NB 1426  19  44   8     0.2963  0.1538 0.2025    0.9579
+           Decision Tree 1423  22  24  28     0.5600  0.5385 0.5490    0.9693
+              SVM linear 1160 285   7  45     0.1364  0.8654 0.2356    0.8049
+                 SVM RBF 1285 160   4  48     0.2308  0.9231 0.3692    0.8904
+
+Linear SVM support vectors: 3361; RBF: 1831.
+Boundary plots use separate models fitted on speed and torque only.
+The tree makes axis-aligned cuts, the linear SVM has a straight boundary,
+and the RBF SVM can form curved regions in this two-feature view.
+Selected tree training F1=1.0000, validation F1=0.5490.
+The training-validation gap indicates overfitting risk.
+RBF SVM catches more validation failures, while the selected tree has higher F1.
+The full models use all preprocessed features. Tree importance reflects impurity reduction.
+
+One-time held-out selected tree check
+{
+  "model_sha256": "e1f6d05b859d43463b615b0cb255d12965714f4d70b0e0030e91297186400a36",
+  "selection": {
+    "model_sha256": "e1f6d05b859d43463b615b0cb255d12965714f4d70b0e0030e91297186400a36",
+    "criterion": "entropy",
+    "depth": "None",
+    "selection_rule": "Highest tree validation F1, then recall, then smaller depth",
+    "validation": {
+      "precision": 0.56,
+      "recall": 0.5384615384615384,
+      "f1": 0.5490196078431373
+    }
+  },
+  "test_rows": 1497,
+  "test": {
+    "model": "Decision Tree",
+    "tn": 1429,
+    "fp": 16,
+    "fn": 19,
+    "tp": 33,
+    "precision": 0.673469387755102,
+    "recall": 0.6346153846153846,
+    "f1": 0.6534653465346534,
+    "accuracy": 0.9766199064796259
+  },
+  "validation": {
+    "precision": 0.56,
+    "recall": 0.5384615384615384,
+    "f1": 0.5490196078431373
+  },
+  "test_minus_validation": {
+    "precision": 0.11346938775510196,
+    "recall": 0.09615384615384615,
+    "f1": 0.10444573869151608
+  }
+}

@@ -189,6 +189,29 @@ See `reports/day12_summary.txt`, `reports/day12_k_sweep.csv`,
 `reports/figures/day12/`, and `notebooks/Day12_knn_naive_bayes.ipynb`.
 The Day 11 model is regenerated from training rows if its saved file is absent.
 
+## Day 13: Decision Trees and SVM
+
+Generate the depth sweep, model comparison and figures with
+
+```powershell
+.venv\Scripts\python.exe main_day13.py
+```
+
+The trees and SVMs use balanced class weights and the training-fitted Day 11
+preprocessing. The tree is selected by validation F1, with recall and depth
+as tie breakers. The selected entropy tree has no depth limit. RBF SVM
+achieved higher validation recall. The boundary plots use separately fitted
+two-feature models for speed and torque.
+
+See `reports/day13_summary.txt`, `reports/day13_depth_sweep.csv`,
+`reports/day13_model_comparison.csv`, `reports/day13_feature_importance.csv`,
+`reports/figures/day13/`, and `notebooks/Day13_trees_svm.ipynb`.
+
+The selected tree was locked before its one-time test evaluation. Results
+and the validation gap are recorded in `reports/day13_held_out.json`.
+The test split has now been used for this check. Future model selection
+should use validation data or a new independent evaluation set.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
@@ -202,3 +225,4 @@ The Day 11 model is regenerated from training rows if its saved file is absent.
 - [x] Day 10: Regularization, alpha sweeps, coefficient paths and generalization
 - [x] Day 11: Logistic regression, confusion matrices, ROC and precision-recall analysis
 - [x] Day 12: KNN, Gaussian Naive Bayes, validation and timing comparison
+- [x] Day 13: Decision Trees, SVM, boundaries and held-out tree evaluation
