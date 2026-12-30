@@ -212,6 +212,24 @@ and the validation gap are recorded in `reports/day13_held_out.json`.
 The test split has now been used for this check. Future model selection
 should use validation data or a new independent evaluation set.
 
+## Day 14: Clustering and PCA
+
+Generate the K-Means sweep, Ward dendrogram, PCA plots and cluster rates with
+
+```powershell
+.venv\Scripts\python.exe main_day14.py
+```
+
+The workflow scales five sensors using training rows and fits clustering and
+PCA without failure labels. It selects k=4 using the inertia elbow and nearby
+silhouette scores. The highest overall silhouette was at k=3, and separation
+was modest. Failure flags are used afterward to interpret the clusters.
+
+See `notebooks/Day14_clustering_pca.ipynb`, `reports/day14_summary.txt`,
+`reports/day14_k_sweep.csv`, `reports/day14_cluster_rates.csv` and
+`reports/figures/day14/`. The Phase 2 submission is
+`reports/phase2_summary.md`.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
@@ -226,3 +244,4 @@ should use validation data or a new independent evaluation set.
 - [x] Day 11: Logistic regression, confusion matrices, ROC and precision-recall analysis
 - [x] Day 12: KNN, Gaussian Naive Bayes, validation and timing comparison
 - [x] Day 13: Decision Trees, SVM, boundaries and held-out tree evaluation
+- [x] Day 14: K-Means, hierarchical clustering, PCA and Phase 2 report

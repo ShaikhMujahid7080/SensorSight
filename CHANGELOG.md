@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and 
 - Added Day 11 logistic classifiers, validation threshold selection, metrics, ROC and precision-recall plots, and notebook.
 - Added Day 12 KNN tuning, Gaussian Naive Bayes, logistic comparison, timing reports, plots, and notebook.
 - Added Day 13 tree depth and impurity sweeps, linear and RBF SVMs, boundary plots, and a locked tree test evaluation.
+- Added Day 14 clustering and PCA, elbow and silhouette analysis, a Ward dendrogram, cluster failure summaries, notebook, and Phase 2 report.
 
 ### Changed
 - Improved project configuration.

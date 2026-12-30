@@ -1,0 +1,34 @@
+SensorSight Day 14: Unsupervised learning and PCA
+Training rows: 6987. Features: five scaled sensors only.
+K-Means and PCA use training data. Failure flags are used only for interpretation.
+Inertia elbow heuristic: k=5. Selected k=4.
+The elbow maximizes distance from the normalized endpoint line. Selection uses the
+highest sampled silhouette within one k of the elbow, with smaller k breaking ties.
+Highest silhouette across the full sweep: k=3.
+Silhouette uses a fixed random sample of up to 2,000 training readings.
+
+ k    inertia  silhouette
+ 2 25882.8351      0.2530
+ 3 20170.4967      0.2578
+ 4 17775.8802      0.2288
+ 5 15846.3476      0.2105
+ 6 14387.5511      0.2158
+ 7 13061.2239      0.2180
+ 8 12200.9183      0.2045
+ 9 11395.5625      0.2103
+10 10712.2918      0.2181
+
+Ward dendrogram: 300 training rows, cut at distance 16.7014 for about 4 groups.
+Explained variance: PC1=37.13%, PC2=36.28%, total=73.42%.
+
+Failure rates by cluster (any positive failure-mode flag)
+         rows  failures  failure_rate
+cluster                              
+0        1652        69       4.1768%
+1        1110        30       2.7027%
+2        2562        48       1.8735%
+3        1663        97       5.8328%
+
+Overall training failure rate: 3.49%.
+Highest observed cluster failure rate: cluster 3 at 5.83%.
+Cluster rates describe association in this training sample. PCA omits remaining variance.
