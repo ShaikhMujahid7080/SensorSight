@@ -1,0 +1,38 @@
+SensorSight Day 15 Random Forest
+Training: 6987 rows, 244 failures. Validation: 1497 rows, 52 failures.
+Trees: 300; class_weight=balanced_subsample; bootstrap=True; seed=1515.
+Day 11 training-fitted preprocessing and saved split reused. Test data excluded.
+Validation precision=0.8696, recall=0.3846, F1=0.5333, accuracy=0.9766.
+Validation confusion counts: TN=1442, FP=3, FN=32, TP=20.
+OOB accuracy=0.9755; OOB error=0.0245.
+OOB recall=0.3361, F1=0.4896; 6987 rows received OOB votes.
+OOB accuracy can look high with rare failures. Use recall and F1 alongside it.
+
+Feature importance
+                feature  importance
+            Torque [Nm]      0.2909
+ Rotational speed [rpm]      0.2857
+        Tool wear [min]      0.2003
+    Air temperature [K]      0.1185
+Process temperature [K]      0.0849
+                 Type_L      0.0083
+                 Type_M      0.0069
+                 Type_H      0.0046
+
+Day 13 tree comparison
+                feature  importance_forest  importance_tree  rank_forest  rank_tree
+            Torque [Nm]             0.2909           0.3109            1          1
+ Rotational speed [rpm]             0.2857           0.2758            2          2
+        Tool wear [min]             0.2003           0.2298            3          3
+    Air temperature [K]             0.1185           0.1100            4          4
+Process temperature [K]             0.0849           0.0584            5          5
+                 Type_L             0.0083           0.0041            6          7
+                 Type_M             0.0069           0.0075            7          6
+                 Type_H             0.0046           0.0035            8          8
+The forest ranks Torque [Nm] first by impurity importance.
+The Day 13 tree split first on rotational speed. Both rank torque, speed and wear highest.
+
+The chart shows all 8 available encoded features, up to the requested top 10.
+Importance measures impurity reduction. Correlated features can share importance.
+OOB estimates use trees whose bootstrap samples excluded each row.
+Validation results guide comparison. The Day 13 test check already used the test split.

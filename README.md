@@ -230,6 +230,25 @@ See `notebooks/Day14_clustering_pca.ipynb`, `reports/day14_summary.txt`,
 `reports/figures/day14/`. The Phase 2 submission is
 `reports/phase2_summary.md`.
 
+## Day 15: Bagging and Random Forest
+
+Train the forest and generate validation metrics, OOB estimates and feature
+importance plots with
+
+```powershell
+.venv\Scripts\python.exe main_day15.py
+```
+
+The 300-tree forest uses balanced bootstrap class weights and the Day 11
+training-fitted preprocessing. OOB estimates use training rows left out of
+each tree's bootstrap sample. The chart shows all eight encoded features
+available in the current pipeline.
+
+See `reports/day15_summary.txt`, `reports/day15_model_comparison.csv`,
+`reports/day15_feature_importance.csv`, `reports/day15_tree_comparison.csv`,
+`reports/figures/day15/`, and `notebooks/Day15_random_forest.ipynb`.
+The test split was used for the Day 13 check.
+
 ## Progress
 - [x] Day 01: Environment setup, Git repo, test notebook
 - [x] Day 02: Core Python, modular CSV reader, sensor metrics, summary report
@@ -245,3 +264,4 @@ See `notebooks/Day14_clustering_pca.ipynb`, `reports/day14_summary.txt`,
 - [x] Day 12: KNN, Gaussian Naive Bayes, validation and timing comparison
 - [x] Day 13: Decision Trees, SVM, boundaries and held-out tree evaluation
 - [x] Day 14: K-Means, hierarchical clustering, PCA and Phase 2 report
+- [x] Day 15: Random Forest, OOB estimates and feature importance
